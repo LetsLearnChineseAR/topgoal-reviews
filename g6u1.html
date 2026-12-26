@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة Top Goal 3 — الوحدة 1: Living Things</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fdf2f8,#ecfdf5);margin:0;padding:16px;color:#1f2937}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:20px;text-align:center;color:#0f766e;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:16px}
+input{width:100%;padding:12px;border:2px solid #99f6e4;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#0d9488;color:#fff;font-size:16px;cursor:pointer;margin-top:12px}
+button:hover{background:#0f766e}
+.q{direction:ltr;text-align:left;font-size:17px;margin:14px 0;font-weight:600}
+.passage{direction:ltr;text-align:left;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#f0fdfa;border:2px solid #ccfbf1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:16px;color:#1f2937}
+.opt:hover{border-color:#5eead4}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.model{display:none;direction:ltr;text-align:left;background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:12px;margin:10px 0;font-size:16px}
+.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#14b8a6;transition:width .3s}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:2px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:8px;border-bottom:1px solid #e5e7eb;text-align:right}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#0f766e;font-weight:700}
+.note{text-align:center;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>⭐ مراجعة Top Goal 3 — الوحدة 1: Living Things ⭐</h1>
+<div class="sub">الصف السادس · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي</div>
+<div id="start">
+<input id="name" placeholder="اكتبي اسمك هنا">
+<p class="note">أسئلة الاختيار لها درجة، وأسئلة الكتابة لعرض الإجابة النموذجية والمقارنة الذاتية</p>
+<button onclick="start()">ابدئي المراجعة 🚀</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:10px"><span class="badge" id="sec"></span> <span id="prog" style="font-size:13px;color:#6b7280"></span></div>
+<div class="passage hide" id="passage"></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<div class="model" id="model"></div>
+<button id="nextbtn" class="hide" onclick="next()">السؤال التالي ⬅️</button>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 صوّري نتيجتك وأرسليها لمعلمتك</p>
+<h3>🏆 لوحة الترتيب (على هذا الجهاز)</h3>
+<table id="board"></table>
+<button onclick="location.reload()">إعادة المحاولة</button>
+<p style="text-align:center;margin-top:14px"><a href="index.html">⬅️ العودة إلى فهرس المراجعات</a></p>
+</div>
+</div>
+<script>
+const Q=[{"t": "mcq", "s": "General Questions", "q": "Where are animals protected and looked after?", "o": ["a forest", "a conservation center", "a theme park"], "a": 1}, {"t": "mcq", "s": "General Questions", "q": "Who studies and looks after animals?", "o": ["a zoologist", "a firefighter", "a designer"], "a": 0}, {"t": "mcq", "s": "General Questions", "q": "Which of these creatures are extinct today?", "o": ["raccoons", "polar bears", "dinosaurs"], "a": 2}, {"t": "mcq", "s": "True or False", "q": "Swans breathe underwater like fish.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "True or False", "q": "Octopuses are desert-based animals.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "True or False", "q": "Birds build nests to lay their eggs.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "Camels live in the desert and make long journeys.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "Animals have traits that help them survive.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "Matching", "q": "Polar bears have white fur to:", "o": ["almost any food they find.", "their humps.", "hide in the snow.", "the color and texture of their skin."], "a": 2}, {"t": "mcq", "s": "Matching", "q": "Raccoons can eat", "o": ["almost any food they find.", "their humps.", "hide in the snow.", "the color and texture of their skin."], "a": 0}, {"t": "mcq", "s": "Matching", "q": "Camels store extra food in:", "o": ["almost any food they find.", "their humps.", "hide in the snow.", "the color and texture of their skin."], "a": 1}, {"t": "mcq", "s": "Matching", "q": "Octopuses can change:", "o": ["almost any food they find.", "their humps.", "hide in the snow.", "the color and texture of their skin."], "a": 3}, {"t": "open", "s": "General Questions", "q": "Name three animal environments.", "m": "Water-based / Desert-based / Forest-based"}, {"t": "open", "s": "General Questions", "q": "What kinds of living things do you find in your community?", "m": "Birds and insects."}, {"t": "mcq", "s": "Grammar", "q": "Insects are ……………… by beetles.", "o": ["eat", "ate", "eaten"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "Dinosaur bones ……………… by scientists.", "o": ["studies", "is studied", "are studied"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "The axolotl ……………… in Mexico.", "o": ["found", "is found", "are found"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "Camels ……………… in the desert.", "o": ["live", "lives", "are lived"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "A koala ……………… in trees.", "o": ["sleep", "sleeps", "is slept"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "The jungle ……………… tigers hunt.", "o": ["is where", "are where", "where"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "Forests ……………… wild bears live.", "o": ["is where", "are where", "where"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "……………… those the trees where monkeys play?", "o": ["where", "Is", "Are"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "……………… this the place where animals are protected?", "o": ["where", "Is", "Are"], "a": 1}, {"t": "open", "s": "Grammar", "q": "Rearrange: where / an octopus / the ocean / is / lives", "m": "The ocean is where an octopus lives."}, {"t": "open", "s": "Grammar", "q": "Rearrange: snakes / where / live / are / deserts", "m": "Deserts are where snakes live."}, {"t": "open", "s": "Grammar", "q": "Many animals ……………… (hunt) by people.", "m": "are hunted"}, {"t": "open", "s": "Grammar", "q": "Some animals ……………… (protect) by the law.", "m": "are protected"}, {"t": "open", "s": "Grammar", "q": "Insects ……………… (hurt) by chemicals.", "m": "are hurt"}, {"t": "open", "s": "Grammar", "q": "Some cats and dogs ……………… (save) by kind people.", "m": "are saved"}, {"t": "open", "s": "Grammar", "q": "Wild animals ……………… (not / see) in houses.", "m": "aren't seen"}, {"t": "mcq", "s": "Vocabulary", "q": "Polar bears are covered with thick white ……………… .", "o": ["nest", "heavy", "fur"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "A beetle is small, but it is ……………… and strong.", "o": ["nest", "heavy", "fur"], "a": 1}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: A small lake where fish and swans live.", "o": ["ocean", "wings", "pond", "flippers"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: Parts of a bird's body that it uses to fly.", "o": ["ocean", "wings", "pond", "flippers"], "a": 1}, {"t": "open", "s": "Vocabulary", "q": "Classify the words (desert – beetle – eagle – tiger – butterfly – forest) into: Insects / Wild animals / Environments.", "m": "Insects: beetle, butterfly / Wild animals: eagle, tiger / Environments: desert, forest"}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["tortoise", "tortoze"], "a": 0}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["cretcher", "creature"], "a": 1}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: ea __ le (q / j / g / k)", "m": "eagle (g)"}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: __ __ mel (ka / ca / ce / ke)", "m": "camel (ca)"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: topusoc", "m": "octopus"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: ryfru", "m": "furry"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: naws", "m": "swan"}, {"t": "open", "s": "Spelling", "q": "Fill in the missing letters: A bird lays eggs in a ne ___ ___ .", "m": "nest (st)"}, {"t": "open", "s": "Spelling", "q": "Fill in the missing letters: Penguins use their wi ___ ___ s to swim.", "m": "wings (ng)"}, {"t": "mcq", "s": "Reading", "q": "Where are animals in danger looked after?", "o": ["ponds", "conservation centers", "deserts"], "a": 1, "p": "Many animals around the world are in danger. Some are hunted by people for food, and others are hurt by chemicals. Dinosaurs are extinct, so they aren't seen anymore. Today, a conservation center is where animals in danger are looked after. Rare animals, like the Arabian leopard, are protected by the law, and kind people help them to live safely in the wild."}, {"t": "mcq", "s": "Reading", "q": "The word \"extinct\" means:", "o": ["very big", "very quiet", "not alive"], "a": 2}, {"t": "mcq", "s": "Reading", "q": "The Arabian leopard is protected by the law.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "Reading", "q": "Animals in danger aren't helped today.", "o": ["True", "False"], "a": 1}, {"t": "open", "s": "Guided Composition", "q": "Complete the story using the words in the box (wild – eaten – nest – furry – desert): Last week, I visited a conservation center with my class. We saw a ………… fox with soft orange fur. An eagle was sitting on its ………… in a tree. The ………… is where camels live, and it is very hot there. Some animals are in danger in the ………… , so the center looks after them. Insects are ………… by birds. It was a great day!", "m": "furry / nest / desert / wild / eaten"}, {"t": "open", "s": "Guided Composition", "q": "Write 4 sentences about an animal and its environment.", "m": "The camel lives in the desert. Deserts are hot and dry places. There is a lot of sand there and very little rain. Camels have long journeys in the desert."}];
+const TOTAL=Q.filter(x=>x.t==='mcq').length;
+let i=0,score=0,name="",t0=0;
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('اكتبي اسمك أولًا');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');t0=Date.now();show()}
+function show(){const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('sec').textContent=q.s+(q.t==='open'?' · سؤال كتابي (بدون درجة)':'');document.getElementById('prog').textContent='سؤال '+(i+1)+' من '+Q.length;const ps=document.getElementById('passage');if(q.p){ps.textContent=q.p;ps.classList.remove('hide')}else{ps.classList.add('hide')}document.getElementById('qtext').textContent=(i+1)+'. '+q.q;document.getElementById('model').style.display='none';document.getElementById('nextbtn').classList.add('hide');const o=document.getElementById('opts');o.innerHTML='';if(q.t==='mcq'){q.o.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCDEF'[idx]+') '+t;b.onclick=()=>pick(b,idx,q.a);o.appendChild(b)})}else{const b=document.createElement('button');b.textContent='👀 عرض الإجابة النموذجية';b.onclick=()=>{const m=document.getElementById('model');m.textContent='✔ الإجابة النموذجية: '+q.m;m.style.display='block';b.disabled=true;document.getElementById('nextbtn').classList.remove('hide')};o.appendChild(b)}}
+function pick(b,idx,ans){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(idx===ans){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[ans].classList.add('ok')}setTimeout(()=>{i++;if(i<Q.length)show();else finish()},900)}
+function next(){i++;if(i<Q.length)show();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');const secs=Math.round((Date.now()-t0)/1000);document.getElementById('final').textContent='أحسنتِ يا '+name+'! نتيجتك '+score+' من '+TOTAL;let arr=[];try{arr=JSON.parse(localStorage.getItem('g6u1board')||'[]')}catch(e){}arr.push({n:name,s:score,t:secs});arr.sort((a,b)=>b.s-a.s||a.t-b.t);try{localStorage.setItem('g6u1board',JSON.stringify(arr))}catch(e){}document.getElementById('board').innerHTML='<tr><th>الترتيب</th><th>الاسم</th><th>النتيجة</th></tr>'+arr.map((r,k)=>'<tr><td>'+(k+1)+'</td><td>'+r.n+'</td><td>'+r.s+'/'+TOTAL+'</td></tr>').join('')}
+</script>
+</body>
+</html>

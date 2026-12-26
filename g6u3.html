@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة Top Goal 3 — الوحدة 3: Interests</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fdf2f8,#ecfdf5);margin:0;padding:16px;color:#1f2937}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:20px;text-align:center;color:#0f766e;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:16px}
+input{width:100%;padding:12px;border:2px solid #99f6e4;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#0d9488;color:#fff;font-size:16px;cursor:pointer;margin-top:12px}
+button:hover{background:#0f766e}
+.q{direction:ltr;text-align:left;font-size:17px;margin:14px 0;font-weight:600}
+.passage{direction:ltr;text-align:left;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#f0fdfa;border:2px solid #ccfbf1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:16px;color:#1f2937}
+.opt:hover{border-color:#5eead4}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.model{display:none;direction:ltr;text-align:left;background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:12px;margin:10px 0;font-size:16px}
+.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#14b8a6;transition:width .3s}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:2px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:8px;border-bottom:1px solid #e5e7eb;text-align:right}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#0f766e;font-weight:700}
+.note{text-align:center;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>⭐ مراجعة Top Goal 3 — الوحدة 3: Interests ⭐</h1>
+<div class="sub">الصف السادس · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي</div>
+<div id="start">
+<input id="name" placeholder="اكتبي اسمك هنا">
+<p class="note">أسئلة الاختيار لها درجة، وأسئلة الكتابة لعرض الإجابة النموذجية والمقارنة الذاتية</p>
+<button onclick="start()">ابدئي المراجعة 🚀</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:10px"><span class="badge" id="sec"></span> <span id="prog" style="font-size:13px;color:#6b7280"></span></div>
+<div class="passage hide" id="passage"></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<div class="model" id="model"></div>
+<button id="nextbtn" class="hide" onclick="next()">السؤال التالي ⬅️</button>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 صوّري نتيجتك وأرسليها لمعلمتك</p>
+<h3>🏆 لوحة الترتيب (على هذا الجهاز)</h3>
+<table id="board"></table>
+<button onclick="location.reload()">إعادة المحاولة</button>
+<p style="text-align:center;margin-top:14px"><a href="index.html">⬅️ العودة إلى فهرس المراجعات</a></p>
+</div>
+</div>
+<script>
+const Q=[{"t": "mcq", "s": "General Questions", "q": "What is the best way to make new friends with similar interests?", "o": ["staying at home.", "reading magazines.", "joining a club."], "a": 2}, {"t": "mcq", "s": "General Questions", "q": "Which game is played by two players on a board with 64 squares?", "o": ["chess", "tennis", "a puzzle"], "a": 0}, {"t": "mcq", "s": "General Questions", "q": "Which of these is part of our traditional culture?", "o": ["jazz music.", "the Saudi Ardah.", "playing the violin."], "a": 1}, {"t": "mcq", "s": "True or False", "q": "A puzzle is a musical instrument.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "True or False", "q": "Drums have existed for more than 8,000 years.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "Janadriyah is a festival to celebrate Saudi culture.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "Pyramids are found in every country.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "True or False", "q": "Different flowers can have different meanings.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "Matching", "q": "People have built pyramids ……", "o": ["may be rude or greedy.", "in 1985.", "for almost 5,000 years.", "hands, sticks, or feet."], "a": 2}, {"t": "mcq", "s": "Matching", "q": "Drums can be played with ……", "o": ["may be rude or greedy.", "in 1985.", "for almost 5,000 years.", "hands, sticks, or feet."], "a": 3}, {"t": "mcq", "s": "Matching", "q": "Not arriving at the invitation time ……", "o": ["may be rude or greedy.", "in 1985.", "for almost 5,000 years.", "hands, sticks, or feet."], "a": 0}, {"t": "mcq", "s": "Matching", "q": "The first Janadriyah festival was ……", "o": ["may be rude or greedy.", "in 1985.", "for almost 5,000 years.", "hands, sticks, or feet."], "a": 1}, {"t": "open", "s": "General Questions", "q": "Name three musical instruments.", "m": "oud / piano / guitar"}, {"t": "open", "s": "General Questions", "q": "Name some things people can collect as a hobby.", "m": "Stamps and coins."}, {"t": "open", "s": "General Questions", "q": "What is your main interest? Why do you like it?", "m": "My main interest is gaming because it is fun."}, {"t": "mcq", "s": "Grammar", "q": "X: ……………… have you played tennis?  Y: for three years.", "o": ["Where are", "What do", "How long"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "She has liked cooking ……………… 2020.", "o": ["for", "since", "when"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "I have been a member of this club ……………… five months.", "o": ["for", "since", "when"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "How long ……………… your brothers studied English?", "o": ["are", "have", "do"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "How long ……………… Saud played the oud?", "o": ["is", "does", "has"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "I ……………… visited Abha every summer for ten years.", "o": ["am", "don't", "have"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "Khalid has ……………… visited Abha.", "o": ["never", "didn't", "have"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "I just ……………… that movie a few minutes ago.", "o": ["see", "saw", "seen"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "Fatimah ……………… finished her homework.", "o": ["have", "did", "just"], "a": 2}, {"t": "open", "s": "Grammar", "q": "Rearrange: have – long – played – ? – How – you – chess", "m": "How long have you played chess?"}, {"t": "open", "s": "Grammar", "q": "Rearrange: been – since – She – interested – has – . – 2019 – in music", "m": "She has been interested in music since 2019."}, {"t": "open", "s": "Grammar", "q": "Make it negative: I have played the violin before.", "m": "I haven't played the violin before. / I have never played the violin before."}, {"t": "open", "s": "Grammar", "q": "Complete the text: My friend Faisal ……………… (like) jazz since 2022. He ……………… (take) violin lessons for a year. He ……………… (never / play) the oud. Yesterday, he ……………… (join) a school band. He ……………… (just / buy) a new instrument.", "m": "has liked / has taken / has never played / joined / just bought"}, {"t": "mcq", "s": "Vocabulary", "q": "I read an interesting article in the ……………… yesterday.", "o": ["puzzle", "oud", "magazine"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "We finished a difficult ……………… last night.", "o": ["puzzle", "oud", "magazine"], "a": 0}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: A group of people who play music together.", "o": ["tune", "midnight", "band"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: The middle of the night, at 12:00 a.m.", "o": ["tune", "midnight", "band"], "a": 1}, {"t": "open", "s": "Vocabulary", "q": "Classify the words (concert – violin – drums – festival – summer program – oud) into: Musical instruments / Activities and events.", "m": "Musical instruments: violin, drums, oud / Activities and events: concert, festival, summer program"}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["tradishion", "tradition"], "a": 1}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["classical", "classikal"], "a": 0}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: in __ __ tation (fe / fi / ve / vi)", "m": "invitation (vi)"}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: me __ __ er (mp / mb / np / nb)", "m": "member (mb)"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: m p t a s", "m": "stamp"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: i c o n", "m": "coin"}, {"t": "open", "s": "Spelling", "q": "Unscramble the letters: d y m i d a", "m": "midday"}, {"t": "open", "s": "Spelling", "q": "Fill in the missing letters: My grandpa enjoys reading, writing and listening to poe ___ ___ y.", "m": "poetry (tr)"}, {"t": "open", "s": "Spelling", "q": "Fill in the missing letters: I feel b ___ ___ ed when I have nothing to do.", "m": "bored (or)"}, {"t": "mcq", "s": "Reading", "q": "Who gave Omar his first coin?", "o": ["his grandfather", "a teacher", "his friend"], "a": 0, "p": "Omar enjoys collecting coins. His grandfather gave him his first coin three years ago. Since then, he has collected coins from many countries. Last week, his friend Ahmed gave him a rare coin. It was hard to find because there were very few coins like it. Omar was very happy. He keeps his coins in a special box and sometimes shows his collection to his classmates."}, {"t": "mcq", "s": "Reading", "q": "Where does he keep his coins?", "o": ["in a bag", "on a shelf", "in a box"], "a": 2}, {"t": "mcq", "s": "Reading", "q": "The word (rare) means:", "o": ["very cheap", "hard to find", "easy to find"], "a": 1}, {"t": "mcq", "s": "Reading", "q": "Omar has collected coins from many countries.", "o": ["True", "False"], "a": 0}, {"t": "open", "s": "Guided Composition", "q": "Complete the story using the words in the box (concert – member – online – prize – program): Last summer, Ali wanted to learn how to play the oud. He joined a music ………… and became a ………… of a band. He took lessons ………… from home and practiced every day. His family was happy to see him learning something new. At the end of the summer, Ali played the oud at a ………… in front of many people. He played very well and won a ………… . It was a wonderful experience for him.", "m": "program / member / online / concert / prize"}, {"t": "open", "s": "Guided Composition", "q": "Write an e-mail to a friend (at least 30 words) about your changing interests.", "m": "Hi Khalid, Before, I liked playing with toys, but now I prefer playing football. I've been interested in playing football since Grade 4. I don't really like playing with toys anymore. What do you like now? See you soon! Fahad"}];
+const TOTAL=Q.filter(x=>x.t==='mcq').length;
+let i=0,score=0,name="",t0=0;
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('اكتبي اسمك أولًا');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');t0=Date.now();show()}
+function show(){const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('sec').textContent=q.s+(q.t==='open'?' · سؤال كتابي (بدون درجة)':'');document.getElementById('prog').textContent='سؤال '+(i+1)+' من '+Q.length;const ps=document.getElementById('passage');if(q.p){ps.textContent=q.p;ps.classList.remove('hide')}else{ps.classList.add('hide')}document.getElementById('qtext').textContent=(i+1)+'. '+q.q;document.getElementById('model').style.display='none';document.getElementById('nextbtn').classList.add('hide');const o=document.getElementById('opts');o.innerHTML='';if(q.t==='mcq'){q.o.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCDEF'[idx]+') '+t;b.onclick=()=>pick(b,idx,q.a);o.appendChild(b)})}else{const b=document.createElement('button');b.textContent='👀 عرض الإجابة النموذجية';b.onclick=()=>{const m=document.getElementById('model');m.textContent='✔ الإجابة النموذجية: '+q.m;m.style.display='block';b.disabled=true;document.getElementById('nextbtn').classList.remove('hide')};o.appendChild(b)}}
+function pick(b,idx,ans){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(idx===ans){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[ans].classList.add('ok')}setTimeout(()=>{i++;if(i<Q.length)show();else finish()},900)}
+function next(){i++;if(i<Q.length)show();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');const secs=Math.round((Date.now()-t0)/1000);document.getElementById('final').textContent='أحسنتِ يا '+name+'! نتيجتك '+score+' من '+TOTAL;let arr=[];try{arr=JSON.parse(localStorage.getItem('g6u3board')||'[]')}catch(e){}arr.push({n:name,s:score,t:secs});arr.sort((a,b)=>b.s-a.s||a.t-b.t);try{localStorage.setItem('g6u3board',JSON.stringify(arr))}catch(e){}document.getElementById('board').innerHTML='<tr><th>الترتيب</th><th>الاسم</th><th>النتيجة</th></tr>'+arr.map((r,k)=>'<tr><td>'+(k+1)+'</td><td>'+r.n+'</td><td>'+r.s+'/'+TOTAL+'</td></tr>').join('')}
+</script>
+</body>
+</html>

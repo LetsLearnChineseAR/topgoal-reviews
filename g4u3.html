@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة Top Goal 1 — الوحدة 3: Stories</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fdf2f8,#ecfdf5);margin:0;padding:16px;color:#1f2937}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:20px;text-align:center;color:#0f766e;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:16px}
+input{width:100%;padding:12px;border:2px solid #99f6e4;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#0d9488;color:#fff;font-size:16px;cursor:pointer;margin-top:12px}
+button:hover{background:#0f766e}
+.q{direction:ltr;text-align:left;font-size:17px;margin:14px 0;font-weight:600}
+.passage{direction:ltr;text-align:left;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#f0fdfa;border:2px solid #ccfbf1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:16px;color:#1f2937}
+.opt:hover{border-color:#5eead4}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.model{display:none;direction:ltr;text-align:left;background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:12px;margin:10px 0;font-size:16px}
+.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#14b8a6;transition:width .3s}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:2px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:8px;border-bottom:1px solid #e5e7eb;text-align:right}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#0f766e;font-weight:700}
+.note{text-align:center;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>⭐ مراجعة Top Goal 1 — الوحدة 3: Stories ⭐</h1>
+<div class="sub">الصف الرابع · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي</div>
+<div id="start">
+<input id="name" placeholder="اكتبي اسمك هنا">
+<p class="note">أسئلة الاختيار لها درجة، وأسئلة الكتابة لعرض الإجابة النموذجية والمقارنة الذاتية</p>
+<button onclick="start()">ابدئي المراجعة 🚀</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:10px"><span class="badge" id="sec"></span> <span id="prog" style="font-size:13px;color:#6b7280"></span></div>
+<div class="passage hide" id="passage"></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<div class="model" id="model"></div>
+<button id="nextbtn" class="hide" onclick="next()">السؤال التالي ⬅️</button>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 صوّري نتيجتك وأرسليها لمعلمتك</p>
+<h3>🏆 لوحة الترتيب (على هذا الجهاز)</h3>
+<table id="board"></table>
+<button onclick="location.reload()">إعادة المحاولة</button>
+<p style="text-align:center;margin-top:14px"><a href="index.html">⬅️ العودة إلى فهرس المراجعات</a></p>
+</div>
+</div>
+<script>
+const Q=[{"t": "mcq", "s": "General Questions", "q": "What do you like to do for fun?", "o": ["I am waiting for the bus.", "I like to jump rope.", "I wash the dishes."], "a": 1}, {"t": "mcq", "s": "General Questions", "q": "What's wrong?", "o": ["I scored a goal.", "I like to climb trees.", "I dropped the books."], "a": 2}, {"t": "mcq", "s": "General Questions", "q": "Do you prefer to play video games or read comic books?", "o": ["I prefer to play video games.", "No, I don't.", "Yes, I can."], "a": 0}, {"t": "open", "s": "General Questions", "q": "Name three things you do for fun.", "m": "Play football. / Jump rope. / Climb a tree."}, {"t": "open", "s": "General Questions", "q": "What is your favorite story?", "m": "My favorite story is Country Mouse and City Mouse."}, {"t": "mcq", "s": "True or False", "q": "Mark Twain was a famous story writer.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "We don't laugh at funny stories.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "Matching", "q": "Mickey Mouse and SpongeBob are:", "o": ["a story about a young lion.", "I played football.", "cartoon characters.", "Yes, she did."], "a": 2}, {"t": "mcq", "s": "Matching", "q": "The Lion King is:", "o": ["a story about a young lion.", "I played football.", "cartoon characters.", "Yes, she did."], "a": 0}, {"t": "mcq", "s": "Matching", "q": "Did she call her mom?", "o": ["a story about a young lion.", "I played football.", "cartoon characters.", "Yes, she did."], "a": 3}, {"t": "mcq", "s": "Matching", "q": "What did you do yesterday?", "o": ["a story about a young lion.", "I played football.", "cartoon characters.", "Yes, she did."], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "What ……………… you do yesterday?", "o": ["do", "doing", "did"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "My dad ……………… new flowers two days ago.", "o": ["plant", "planted", "plants"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "Ali ……………… call me yesterday.", "o": ["don't", "doesn't", "didn't"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "They didn't ……………… video games last weekend.", "o": ["play", "played", "playing"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "Did you ……………… your friends to the graduation party?", "o": ["invite", "invited", "inviting"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "X: Did Khalid wait for the bus here?  Y: Yes, he ……………… .", "o": ["do", "does", "did"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "X: Did Layla take photos at the zoo?  Y: No, she ……………… .", "o": ["don't", "didn't", "isn't"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "……………… you go to school last week?  Y: Yes, I did.", "o": ["Do", "Does", "Did"], "a": 2}, {"t": "open", "s": "Grammar", "q": "Write the past simple form: push → ………………", "m": "pushed"}, {"t": "open", "s": "Grammar", "q": "Write the past simple form: solve → ………………", "m": "solved"}, {"t": "open", "s": "Grammar", "q": "Write the past simple form: carry → ………………", "m": "carried"}, {"t": "open", "s": "Grammar", "q": "Write the past simple form: drop → ………………", "m": "dropped"}, {"t": "open", "s": "Grammar", "q": "Yesterday, we ……………… (clean) the classroom together.", "m": "cleaned"}, {"t": "open", "s": "Grammar", "q": "Last week, my grandpa ……………… (not water) the grass.", "m": "didn't water"}, {"t": "open", "s": "Grammar", "q": "Complete the text: Yesterday, Omar ……………… (visit) his cousin. They ……………… (play) football. Omar ……………… (score) a goal. He ……………… (not / shout) at anyone. Later, they ……………… (stop) playing.", "m": "visited / played / scored / didn't shout / stopped"}, {"t": "open", "s": "Vocabulary", "q": "Write the opposite: young → ………………", "m": "old"}, {"t": "open", "s": "Vocabulary", "q": "Write the opposite: cry → ………………", "m": "laugh"}, {"t": "mcq", "s": "Vocabulary", "q": "Ali wants to ……………… his friends to his house.", "o": ["score", "fix", "invite", "water"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "Can you ……………… the plants in the garden, please?", "o": ["score", "fix", "invite", "water"], "a": 3}, {"t": "mcq", "s": "Vocabulary", "q": "I'm sad. My dad didn't ……………… my bicycle.", "o": ["score", "fix", "invite", "water"], "a": 1}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: Talk with someone else on the phone.", "o": ["stop", "rob", "call", "climb"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: To end an action, like running or playing.", "o": ["stop", "rob", "call", "climb"], "a": 0}, {"t": "mcq", "s": "Vocabulary", "q": "Write the correct word: To go up a tree or a wall.", "o": ["stop", "rob", "call", "climb"], "a": 3}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: sh __ __ t (ao / ou / uo / au)", "m": "shout (ou)"}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: dr __ __ m (ee / ei / ea / ai)", "m": "dream (ea)"}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: dr __ __ (ab / ob / ap / op)", "m": "drop (op)"}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct phrase:", "o": ["need water", "naid water"], "a": 0}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct phrase:", "o": ["scare a goal", "score a goal"], "a": 1}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct phrase:", "o": ["white for the bus", "wait for the bus"], "a": 1}, {"t": "mcq", "s": "Reading", "q": "Where did the boys play football?", "o": ["at home", "at school", "In the park"], "a": 2, "p": "A Fun Day — Yesterday, Ali visited his friend Omar. They played football in the park. Omar dropped his bag, and Ali helped him. Then they watched a funny cartoon at Omar's house. They laughed a lot."}, {"t": "mcq", "s": "Reading", "q": "Who dropped his bag?", "o": ["Ali", "Omar", "The teacher"], "a": 1}, {"t": "mcq", "s": "Reading", "q": "The boys watched a:", "o": ["cartoon", "play", "match"], "a": 0}, {"t": "open", "s": "Controlled Writing", "q": "Rearrange: played – last week – football – We – .", "m": "We played football last week."}, {"t": "open", "s": "Controlled Writing", "q": "Rearrange: didn't – Sara – her friends – . – invite – yesterday", "m": "Sara didn't invite her friends yesterday."}, {"t": "open", "s": "Controlled Writing", "q": "Rewrite in the negative form: Khalid shouted at his team.", "m": "Khalid didn't shout at his team."}, {"t": "open", "s": "Controlled Writing", "q": "Answer using a short answer: Did you read a story?", "m": "Yes, I did. / No, I didn't."}, {"t": "open", "s": "Controlled Writing", "q": "Rewrite correctly (punctuation & capitalization): did ahmad call you", "m": "Did Ahmad call you?"}];
+const TOTAL=Q.filter(x=>x.t==='mcq').length;
+let i=0,score=0,name="",t0=0;
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('اكتبي اسمك أولًا');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');t0=Date.now();show()}
+function show(){const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('sec').textContent=q.s+(q.t==='open'?' · سؤال كتابي (بدون درجة)':'');document.getElementById('prog').textContent='سؤال '+(i+1)+' من '+Q.length;const ps=document.getElementById('passage');if(q.p){ps.textContent=q.p;ps.classList.remove('hide')}else{ps.classList.add('hide')}document.getElementById('qtext').textContent=(i+1)+'. '+q.q;document.getElementById('model').style.display='none';document.getElementById('nextbtn').classList.add('hide');const o=document.getElementById('opts');o.innerHTML='';if(q.t==='mcq'){q.o.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCDEF'[idx]+') '+t;b.onclick=()=>pick(b,idx,q.a);o.appendChild(b)})}else{const b=document.createElement('button');b.textContent='👀 عرض الإجابة النموذجية';b.onclick=()=>{const m=document.getElementById('model');m.textContent='✔ الإجابة النموذجية: '+q.m;m.style.display='block';b.disabled=true;document.getElementById('nextbtn').classList.remove('hide')};o.appendChild(b)}}
+function pick(b,idx,ans){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(idx===ans){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[ans].classList.add('ok')}setTimeout(()=>{i++;if(i<Q.length)show();else finish()},900)}
+function next(){i++;if(i<Q.length)show();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');const secs=Math.round((Date.now()-t0)/1000);document.getElementById('final').textContent='أحسنتِ يا '+name+'! نتيجتك '+score+' من '+TOTAL;let arr=[];try{arr=JSON.parse(localStorage.getItem('g4u3board')||'[]')}catch(e){}arr.push({n:name,s:score,t:secs});arr.sort((a,b)=>b.s-a.s||a.t-b.t);try{localStorage.setItem('g4u3board',JSON.stringify(arr))}catch(e){}document.getElementById('board').innerHTML='<tr><th>الترتيب</th><th>الاسم</th><th>النتيجة</th></tr>'+arr.map((r,k)=>'<tr><td>'+(k+1)+'</td><td>'+r.n+'</td><td>'+r.s+'/'+TOTAL+'</td></tr>').join('')}
+</script>
+</body>
+</html>

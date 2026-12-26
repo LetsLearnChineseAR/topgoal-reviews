@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة Top Goal 1 — الوحدة 1: Family Events</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fdf2f8,#ecfdf5);margin:0;padding:16px;color:#1f2937}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:20px;text-align:center;color:#0f766e;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:16px}
+input{width:100%;padding:12px;border:2px solid #99f6e4;border-radius:12px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:#0d9488;color:#fff;font-size:16px;cursor:pointer;margin-top:12px}
+button:hover{background:#0f766e}
+.q{direction:ltr;text-align:left;font-size:17px;margin:14px 0;font-weight:600}
+.passage{direction:ltr;text-align:left;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:15px;line-height:1.6;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#f0fdfa;border:2px solid #ccfbf1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-size:16px;color:#1f2937}
+.opt:hover{border-color:#5eead4}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.model{display:none;direction:ltr;text-align:left;background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:12px;margin:10px 0;font-size:16px}
+.bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#14b8a6;transition:width .3s}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:2px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:8px;border-bottom:1px solid #e5e7eb;text-align:right}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#0f766e;font-weight:700}
+.note{text-align:center;color:#6b7280;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>⭐ مراجعة Top Goal 1 — الوحدة 1: Family Events ⭐</h1>
+<div class="sub">الصف الرابع · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي</div>
+<div id="start">
+<input id="name" placeholder="اكتبي اسمك هنا">
+<p class="note">أسئلة الاختيار لها درجة، وأسئلة الكتابة لعرض الإجابة النموذجية والمقارنة الذاتية</p>
+<button onclick="start()">ابدئي المراجعة 🚀</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:10px"><span class="badge" id="sec"></span> <span id="prog" style="font-size:13px;color:#6b7280"></span></div>
+<div class="passage hide" id="passage"></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<div class="model" id="model"></div>
+<button id="nextbtn" class="hide" onclick="next()">السؤال التالي ⬅️</button>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 صوّري نتيجتك وأرسليها لمعلمتك</p>
+<h3>🏆 لوحة الترتيب (على هذا الجهاز)</h3>
+<table id="board"></table>
+<button onclick="location.reload()">إعادة المحاولة</button>
+<p style="text-align:center;margin-top:14px"><a href="index.html">⬅️ العودة إلى فهرس المراجعات</a></p>
+</div>
+</div>
+<script>
+const Q=[{"t": "mcq", "s": "General Questions", "q": "X: How often do you play football?  Y: ………………", "o": ["I like football.", "I play in the park.", "I usually play football."], "a": 2}, {"t": "mcq", "s": "General Questions", "q": "We ……………… play PlayStation. (50%)", "o": ["always", "sometimes", "rarely"], "a": 1}, {"t": "mcq", "s": "General Questions", "q": "X: Whose bike is this?  Y: ………………", "o": ["My bike is blue and fast.", "It's my little brother's.", "I like cycling."], "a": 1}, {"t": "mcq", "s": "General Questions", "q": "What is your favorite celebration?", "o": ["Eid Al-Adha.", "At 5 o'clock.", "Yes, I can."], "a": 0}, {"t": "open", "s": "General Questions", "q": "Name three family members you like to spend time with.", "m": "My dad. / My mom. / My brother."}, {"t": "mcq", "s": "Matching", "q": "How often do you visit your grandparents?", "o": ["Yes, I always do.", "His name is Ali.", "I usually visit them.", "It is mine."], "a": 2}, {"t": "mcq", "s": "Matching", "q": "Whose thobe is this?", "o": ["Yes, I always do.", "His name is Ali.", "I usually visit them.", "It is mine."], "a": 3}, {"t": "mcq", "s": "Matching", "q": "What's your uncle's name?", "o": ["Yes, I always do.", "His name is Ali.", "I usually visit them.", "It is mine."], "a": 1}, {"t": "mcq", "s": "Matching", "q": "Do you always help at family events?", "o": ["Yes, I always do.", "His name is Ali.", "I usually visit them.", "It is mine."], "a": 0}, {"t": "mcq", "s": "True or False", "q": "Diriyah is a famous historic place near Riyadh.", "o": ["True", "False"], "a": 0}, {"t": "mcq", "s": "True or False", "q": "We use the word \"grown-ups\" to talk about small children.", "o": ["True", "False"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "We ……………… water.", "o": ["always drink", "drink always", "drinks"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "How often ……………… your aunt give you presents?", "o": ["do", "does", "never"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "My dad rarely ……………… in the park.", "o": ["walk", "walks", "walking"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "My parents never …………… video games.", "o": ["play", "plays", "playing"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "They …………… go fishing on the weekends.", "o": ["is", "usually", "does"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "X: ……………… play in the park?  Y: I always play in the park.", "o": ["What", "Who", "Whose", "How often"], "a": 3}, {"t": "mcq", "s": "Grammar", "q": "X: ……………… house was this?  Y: It was ours.", "o": ["What", "Who", "Whose", "How often"], "a": 2}, {"t": "mcq", "s": "Grammar", "q": "These books are Ali's and Omar's books. They are ……………… .", "o": ["yours", "theirs", "ours"], "a": 1}, {"t": "mcq", "s": "Grammar", "q": "X: This pen isn't mine; it's Abdullah's pen.  Y: Yes, it's ……………… .", "o": ["his", "hers", "her pen"], "a": 0}, {"t": "mcq", "s": "Grammar", "q": "X: Whose dress is this? Is it Nora's?  Y: No, it isn't ……………… .", "o": ["theirs", "your", "hers"], "a": 2}, {"t": "open", "s": "Grammar", "q": "He usually ……………… (walk) with his friends after school.", "m": "walks"}, {"t": "open", "s": "Grammar", "q": "I never ……………… (forget) to feed my cat.", "m": "forget"}, {"t": "open", "s": "Grammar", "q": "Complete the text: Sara found a bag near the door. \"Whose bag is this?\" she asked. \"It's not ……………… (I), and it's not ……………… (you) either.\"", "m": "mine / yours"}, {"t": "open", "s": "Vocabulary", "q": "Write the informal word: dad → ………………", "m": "daddy"}, {"t": "open", "s": "Vocabulary", "q": "Write the formal word: mommy → ………………", "m": "mom"}, {"t": "open", "s": "Vocabulary", "q": "Write the formal word: granny → ………………", "m": "grandma"}, {"t": "open", "s": "Vocabulary", "q": "Write the informal word: aunt → ………………", "m": "aunty"}, {"t": "mcq", "s": "Vocabulary", "q": "This girl doesn't like to talk. She is ……………… .", "o": ["lazy", "shy", "weak", "kind"], "a": 1}, {"t": "mcq", "s": "Vocabulary", "q": "Grandpa isn't strong. He is very old and ……………… .", "o": ["lazy", "shy", "weak", "kind"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "This teacher always helps and laughs with us. He is a ……………… teacher.", "o": ["lazy", "shy", "weak", "kind"], "a": 3}, {"t": "mcq", "s": "Vocabulary", "q": "Write the word: It means dad and mom.", "o": ["cousin", "parents", "grown-ups"], "a": 1}, {"t": "mcq", "s": "Vocabulary", "q": "Write the word: Adults or older people in the family, not kids.", "o": ["cousin", "parents", "grown-ups"], "a": 2}, {"t": "mcq", "s": "Vocabulary", "q": "Write the word: The child of your aunt or uncle.", "o": ["cousin", "parents", "grown-ups"], "a": 0}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: da __ ghter", "m": "daughter (u)"}, {"t": "open", "s": "Spelling", "q": "Write the missing letters: hel __ ful", "m": "helpful (p)"}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["uncle", "onkle"], "a": 0}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["kaind", "kind"], "a": 1}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["grandson", "grandsun"], "a": 0}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["tried", "tired"], "a": 1}, {"t": "mcq", "s": "Spelling", "q": "Choose the correct spelling:", "o": ["foto", "photo"], "a": 1}, {"t": "open", "s": "Controlled Writing", "q": "Rearrange: do – cook – often – ? – How – you", "m": "How often do you cook?"}, {"t": "open", "s": "Controlled Writing", "q": "Rearrange: never – to – He – . – school – walks", "m": "He never walks to school."}, {"t": "open", "s": "Controlled Writing", "q": "Rewrite using a frequency word (always / usually / never): We play in the park after school.", "m": "We always play in the park after school."}, {"t": "open", "s": "Controlled Writing", "q": "Rewrite using a possessive pronoun (mine): This is my bag.", "m": "This is mine."}, {"t": "open", "s": "Controlled Writing", "q": "Rewrite correctly (punctuation & capitalization): this is alis book and pen", "m": "This is Ali's book and pen."}];
+const TOTAL=Q.filter(x=>x.t==='mcq').length;
+let i=0,score=0,name="",t0=0;
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('اكتبي اسمك أولًا');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');t0=Date.now();show()}
+function show(){const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('sec').textContent=q.s+(q.t==='open'?' · سؤال كتابي (بدون درجة)':'');document.getElementById('prog').textContent='سؤال '+(i+1)+' من '+Q.length;const ps=document.getElementById('passage');if(q.p){ps.textContent=q.p;ps.classList.remove('hide')}else{ps.classList.add('hide')}document.getElementById('qtext').textContent=(i+1)+'. '+q.q;document.getElementById('model').style.display='none';document.getElementById('nextbtn').classList.add('hide');const o=document.getElementById('opts');o.innerHTML='';if(q.t==='mcq'){q.o.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCDEF'[idx]+') '+t;b.onclick=()=>pick(b,idx,q.a);o.appendChild(b)})}else{const b=document.createElement('button');b.textContent='👀 عرض الإجابة النموذجية';b.onclick=()=>{const m=document.getElementById('model');m.textContent='✔ الإجابة النموذجية: '+q.m;m.style.display='block';b.disabled=true;document.getElementById('nextbtn').classList.remove('hide')};o.appendChild(b)}}
+function pick(b,idx,ans){document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(idx===ans){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[ans].classList.add('ok')}setTimeout(()=>{i++;if(i<Q.length)show();else finish()},900)}
+function next(){i++;if(i<Q.length)show();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');const secs=Math.round((Date.now()-t0)/1000);document.getElementById('final').textContent='أحسنتِ يا '+name+'! نتيجتك '+score+' من '+TOTAL;let arr=[];try{arr=JSON.parse(localStorage.getItem('g4u1board')||'[]')}catch(e){}arr.push({n:name,s:score,t:secs});arr.sort((a,b)=>b.s-a.s||a.t-b.t);try{localStorage.setItem('g4u1board',JSON.stringify(arr))}catch(e){}document.getElementById('board').innerHTML='<tr><th>الترتيب</th><th>الاسم</th><th>النتيجة</th></tr>'+arr.map((r,k)=>'<tr><td>'+(k+1)+'</td><td>'+r.n+'</td><td>'+r.s+'/'+TOTAL+'</td></tr>').join('')}
+</script>
+</body>
+</html>
